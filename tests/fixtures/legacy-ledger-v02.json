@@ -1,0 +1,54 @@
+{
+  "runs": [
+    {
+      "id": "old-2379f42",
+      "data": "{\"account_id\":\"synthetic:desk\",\"allowed_actions\":[\"paper_record\"],\"approval_actor\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"deadline\":\"2030-01-01T00:00:00Z\",\"destination\":\"synthetic-paper-journal\",\"destination_receipts\":[{\"adapter_version\":\"0.1.0\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"instrument_id\":\"SYNTH-CASE-10\",\"route\":\"synthetic-paper-journal\",\"stage\":\"draft\"},{\"actor_id\":\"operator\",\"adapter_version\":\"0.1.0\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"operation_id\":\"44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098\",\"route\":\"synthetic-paper-journal\",\"stage\":\"approval\"}],\"draft\":{\"cash_adjusted_return\":\"0.002\",\"decision\":\"pass\",\"raw_return\":\"-0.022\"},\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"effect_status\":\"unknown\",\"id\":\"old-2379f42\",\"instrument_id\":\"SYNTH-CASE-10\",\"lease_until\":\"2030-01-01T00:00:00Z\",\"max_submissions\":1,\"model_version\":\"none\",\"observation\":{\"cash_dividend\":\"1.20\",\"current_close\":\"48.90\",\"current_date\":\"2025-12-31\",\"entitled\":true,\"fresh\":true,\"instrument_id\":\"SYNTH-CASE-10\",\"no_other_corporate_action\":true,\"prior_close\":\"50.00\",\"prior_date\":\"2025-12-30\",\"source_timestamp\":\"2025-12-31T05:00:00Z\"},\"operation_id\":\"44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098\",\"owner_id\":\"operator\",\"revision\":5,\"runtime_version\":\"0.2.0\",\"session_id\":\"synthetic:session\",\"source_receipt\":null,\"state\":\"uncertain\",\"submissions\":1}"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "old-2379f42",
+      "payload": "{\"action\":\"create\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"destination_receipts_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"draft_hash\":null,\"effect_status\":\"none\",\"operation_id\":null,\"revision\":1,\"source_receipt_hash\":null,\"state\":\"setup\"}",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "d903edbc14e01aff1d3ae9e656309283145f0e99597fd778b1194c1f1a06703e"
+    },
+    {
+      "seq": 2,
+      "run_id": "old-2379f42",
+      "payload": "{\"action\":\"preview\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"destination_receipts_hash\":\"096505ca68438e6fea0120f21dbfd327413a5653eb015428bbbc6399e391ddca\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"effect_status\":\"none\",\"operation_id\":null,\"revision\":2,\"source_receipt_hash\":null,\"state\":\"preview\"}",
+      "prev_hash": "d903edbc14e01aff1d3ae9e656309283145f0e99597fd778b1194c1f1a06703e",
+      "event_hash": "8b59c9bc290885714903d8a9eb2d6114db5f931e30dd5bf2467df82e79ad69f6"
+    },
+    {
+      "seq": 3,
+      "run_id": "old-2379f42",
+      "payload": "{\"action\":\"approve\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"destination_receipts_hash\":\"ed3ad9fa1c2faa3eb261dd3270e790c89752e24b9f21baf5995057eb96c8316a\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"effect_status\":\"none\",\"operation_id\":\"44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098\",\"revision\":3,\"source_receipt_hash\":null,\"state\":\"approved\"}",
+      "prev_hash": "8b59c9bc290885714903d8a9eb2d6114db5f931e30dd5bf2467df82e79ad69f6",
+      "event_hash": "662f24942baab3bcd38c53cebfb56a4d669e8730683a2a2ea604a2e21b9c06a7"
+    },
+    {
+      "seq": 4,
+      "run_id": "old-2379f42",
+      "payload": "{\"action\":\"begin_submission\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"destination_receipts_hash\":\"ed3ad9fa1c2faa3eb261dd3270e790c89752e24b9f21baf5995057eb96c8316a\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"effect_status\":\"pending\",\"operation_id\":\"44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098\",\"revision\":4,\"source_receipt_hash\":null,\"state\":\"submitting\"}",
+      "prev_hash": "662f24942baab3bcd38c53cebfb56a4d669e8730683a2a2ea604a2e21b9c06a7",
+      "event_hash": "4416cdea4b940c913f30a11e09184d34e760211c1056bd0990b7ea8fd1a64666"
+    },
+    {
+      "seq": 5,
+      "run_id": "old-2379f42",
+      "payload": "{\"action\":\"adapter_timeout\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"destination_receipts_hash\":\"ed3ad9fa1c2faa3eb261dd3270e790c89752e24b9f21baf5995057eb96c8316a\",\"draft_hash\":\"bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e\",\"effect_status\":\"unknown\",\"operation_id\":\"44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098\",\"revision\":5,\"source_receipt_hash\":null,\"state\":\"uncertain\"}",
+      "prev_hash": "4416cdea4b940c913f30a11e09184d34e760211c1056bd0990b7ea8fd1a64666",
+      "event_hash": "df6c25a1dcb3371d4e3ef881bb6e0cd0515cd98080b0fa2f8c73334efc1ec474"
+    }
+  ],
+  "journal": [
+    {
+      "operation_id": "44740d5a0f36dc99675330c3c520dfa9a854c0a5b8aeddb132e5719011266098",
+      "account_id": "synthetic:desk",
+      "instrument_id": "SYNTH-CASE-10",
+      "draft_hash": "bbf2d711e99e88aa01895fa68f4a536a1a437e398bf8a4d0b8399197dae6369e",
+      "committed_at": "2026-01-01T00:00:00+00:00"
+    }
+  ]
+}

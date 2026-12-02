@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "id": "old-323afbe",
+      "data": "{\"account_id\":\"synthetic:desk\",\"allowed_actions\":[\"paper_record\"],\"approval_actor\":null,\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"deadline\":\"2030-01-01T00:00:00Z\",\"destination\":\"synthetic-paper-journal\",\"draft\":null,\"draft_hash\":null,\"effect_status\":\"none\",\"id\":\"old-323afbe\",\"instrument_id\":\"SYNTH-CASE-10\",\"lease_until\":\"2030-01-01T00:00:00Z\",\"max_submissions\":1,\"model_version\":\"none\",\"observation\":{\"cash_dividend\":\"1.20\",\"current_close\":\"48.90\",\"current_date\":\"2025-12-31\",\"entitled\":true,\"fresh\":true,\"instrument_id\":\"SYNTH-CASE-10\",\"no_other_corporate_action\":true,\"prior_close\":\"50.00\",\"prior_date\":\"2025-12-30\",\"source_timestamp\":\"2025-12-31T05:00:00Z\"},\"operation_id\":null,\"owner_id\":\"operator\",\"revision\":1,\"runtime_version\":\"0.1.0\",\"session_id\":\"synthetic:session\",\"state\":\"setup\",\"submissions\":0}"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "old-323afbe",
+      "payload": "{\"action\":\"create\",\"actor_id\":\"operator\",\"artifact_hash\":\"8eb394fbcf187a33179ffc68af649c1329ed8a4adc2487d187c9069fdc75ebdf\",\"at\":\"2026-01-01T00:00:00+00:00\",\"draft_hash\":null,\"effect_status\":\"none\",\"operation_id\":null,\"revision\":1,\"state\":\"setup\"}",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "8204e4b38a2ba81857ec4b956dabc769686c346e9c70b303bd75caa783791533"
+    }
+  ],
+  "journal": []
+}

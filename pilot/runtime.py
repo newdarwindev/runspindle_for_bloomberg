@@ -18,6 +18,8 @@ from pilot.adapters import (
     paper_readback_receipt,
 )
 
+RESTORABLE_STATES = ("setup", "preview", "approved", "paused", "takeover",
+                     "submitting", "pending_readback", "uncertain")
 SCHEMA_VERSION = 1
 SCHEMA_OBJECTS = {
     ("table", "schema_meta"): "CREATE TABLE schema_meta(version INTEGER NOT NULL)",
@@ -131,7 +133,7 @@ def run_events(db, run_id):
         "SELECT seq,payload,prev_hash,event_hash FROM events WHERE run_id=? ORDER BY seq", (run_id,))]
 
 
-def verified_events(run_id, run, events):
+def linked_payloads(events):
     previous = "0" * 64
     payloads = []
     for event in events:
@@ -142,6 +144,11 @@ def verified_events(run_id, run, events):
         if not isinstance(payload, dict):
             raise IntegrityError("Run integrity verification failed")
         payloads.append(payload)
+    return payloads
+
+
+def verified_events(run_id, run, events):
+    payloads = linked_payloads(events)
     # Legacy events without full-snapshot binding cannot authorize new work.
     if (not isinstance(run, dict) or run.get("id") != run_id or not payloads
             or payloads[-1].get("snapshot_sha256") != digest(canonical(run))):
@@ -263,6 +270,8 @@ class Runtime:
                         (run["id"], payload, prev_hash, digest(prev_hash + payload)))
 
     def _identity(self, run, actor_id, account_id, session_id):
+        if run["state"] == "legacy_quarantine":
+            raise PermissionError("Historical run requires independent reconciliation")
         if run["owner_id"] != actor_id:
             raise PermissionError("Wrong operator")
         if run["account_id"] != account_id or run["session_id"] != session_id:
@@ -517,15 +526,17 @@ class Runtime:
         with self._transaction():
             run = self.status(run_id)
             self._identity(run, actor_id, account_id, session_id)
-            if run["state"] not in ("setup", "preview", "approved", "paused", "takeover",
-                                    "submitting", "pending_readback", "uncertain"):
-                raise ValueError("Restore quarantine requires an open run")
-            # An earlier inactive approval does not identify an effect that
-            # might have happened after this backup. Its event remains sealed.
-            if run["effect_status"] == "none" and run["state"] != "approved":
-                run["operation_id"] = None
-            run["state"] = "uncertain"
-            run["effect_status"] = "unknown"
-            run["approval_actor"] = None
-            self._write(run, "quarantine_after_restore", actor_id)
+            self._quarantine_restored_run(run, actor_id)
         return self.status(run_id)
+
+    def _quarantine_restored_run(self, run, actor):
+        if run["state"] not in RESTORABLE_STATES:
+            raise ValueError("Restore quarantine requires an open run")
+        # An earlier inactive approval does not identify an effect that
+        # might have happened after this backup. Its event remains sealed.
+        if run["effect_status"] == "none" and run["state"] != "approved":
+            run["operation_id"] = None
+        run["state"] = "uncertain"
+        run["effect_status"] = "unknown"
+        run["approval_actor"] = None
+        self._write(run, "quarantine_after_restore", actor)
